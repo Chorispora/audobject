@@ -237,12 +237,14 @@ class Parameters(Dictionary):
             if param.value_type == bool:  # noqa: E721
                 parser.add_argument(
                     f"--{name}",
+                    dest=name,
                     action="store_true",
                     help=help,
                 )
             else:
                 parser.add_argument(
                     f"--{name}",
+                    dest=name,
                     type=param.value_type,
                     default=param.default_value,
                     choices=param.choices,

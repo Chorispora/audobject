@@ -106,6 +106,22 @@ def test_parameters_command_line():
         parser.parse_args(args=[f"--bar={new_value}"])
 
 
+def test_command_line_preserves_parameter_names():
+    params = audobject.Parameters(
+        **{
+            "learning-rate": audobject.Parameter(value_type=float, default_value=0.25),
+            "learning_rate": audobject.Parameter(value_type=float, default_value=0.1),
+            "use-cache": audobject.Parameter(value_type=bool, default_value=False),
+        }
+    )
+    parser = argparse.ArgumentParser()
+    params.to_command_line(parser)
+    params.from_command_line(
+        parser.parse_args(["--learning-rate", "0.5", "--use-cache"])
+    )
+    assert params() == {"learning-rate": 0.5, "learning_rate": 0.1, "use-cache": True}
+
+
 @pytest.mark.parametrize(
     "params",
     [
